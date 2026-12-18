@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+data
+.env*
+.git
+checks
+*.log
+*.zip
+/*.docx
+/*简历*.png

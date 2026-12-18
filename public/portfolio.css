@@ -1,0 +1,420 @@
+:root,
+:root[data-theme="light"] {
+  --text: #141414;
+  --muted: #505050;
+  --blue: #222;
+  --border: #15151524;
+  --bg: #eee;
+  --panel: #ffffffc9;
+  --tint: #1515150b;
+  --glow: transparent;
+  --glass: linear-gradient(125deg, #ffffffbf, #ffffff62 58%, #ffffff96);
+  --edge: #fffe;
+  --shade: 0 14px 38px -16px #0002, 0 3px 9px #0001;
+}
+:root[data-theme="dark"] {
+  --text: #fafafa;
+  --muted: #ccc;
+  --blue: #fff;
+  --border: #ffffff38;
+  --bg: #151515;
+  --panel: #252525f5;
+  --tint: #ffffff13;
+  --glass: linear-gradient(125deg, #383838ed, #222e);
+  --edge: #ffffff29;
+  --shade: 0 14px 38px -16px #0008;
+}
+body.interior,
+body.fusion {
+  color: var(--text);
+  background:
+    linear-gradient(125deg, var(--tint), transparent 50%),
+    repeating-linear-gradient(115deg, var(--tint) 0 1px, transparent 1px 42px),
+    var(--bg);
+  background-attachment: fixed;
+  font:
+    16px/1.6 Arial,
+    "Microsoft YaHei",
+    sans-serif;
+}
+body:is(.fusion, .interior) header {
+  position: sticky;
+  z-index: 8;
+  top: 12px;
+  width: min(1180px, 87%);
+  margin: 12px auto 0;
+  height: auto;
+  padding: 0 22px;
+}
+body:is(.fusion, .interior)
+  :is(
+    header,
+    .catalog,
+    .screen,
+    .grid a,
+    .example,
+    #notes details,
+    #about,
+    .picker,
+    .reading,
+    .post,
+    article
+  ) {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shade);
+}
+.bar {
+  min-height: 64px;
+  width: 100%;
+}
+.brand i {
+  background: currentColor;
+  width: 32px;
+  height: 32px;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 27%,
+    84% 9%,
+    96% 25%,
+    69% 46%,
+    100% 53%,
+    95% 73%,
+    64% 65%,
+    79% 94%,
+    59% 100%,
+    49% 72%,
+    32% 100%,
+    14% 89%,
+    32% 64%,
+    3% 72%,
+    0 51%,
+    30% 46%,
+    5% 25%,
+    19% 10%,
+    40% 28%
+  );
+}
+nav a[aria-current]:after {
+  background: currentColor;
+  box-shadow: none;
+}
+.fusion nav a,
+.fusion nav a:nth-child(n) {
+  display: flex;
+}
+.fusion nav a:hover {
+  color: var(--text);
+}
+.fusion header details {
+  padding: 0;
+  border: 0;
+}
+.fusion header summary {
+  font: inherit;
+}
+.fusion header details a {
+  text-decoration: none;
+}
+.fusion .menu img {
+  width: 32px;
+}
+.menu {
+  background: var(--panel);
+  backdrop-filter: blur(30px);
+}
+.fusion .hero {
+  min-height: 0;
+}
+.fusion .hero:before {
+  display: none;
+}
+.fusion .hero h1 {
+  font:
+    600 24px/1.4 "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0;
+  margin: 0;
+}
+.fusion .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fusion p {
+  color: var(--muted);
+}
+.fusion .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.fusion figure {
+  margin: 0 0 18px;
+  padding: 9% 7% 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.fusion main img {
+  display: block;
+  width: 100%;
+  transition: transform 0.45s;
+}
+.fusion figure:hover img {
+  transform: scale(1.045);
+}
+.fusion strong {
+  font-size: 22px;
+}
+.fusion #projects {
+  padding: 38px 0 65px;
+  border-top: 1px solid var(--border);
+}
+.fusion #projects > .line a {
+  font-size: 14px;
+}
+.fusion .grid a:hover {
+  box-shadow: 0 18px 36px -14px #0003;
+}
+.fusion .screen a,
+.fusion .example button,
+.fusion .picker button {
+  transition:
+    background 0.25s,
+    scale 0.25s;
+}
+.fusion .screen .line a:hover,
+.fusion .example button:active {
+  scale: 0.96;
+}
+.fusion .index button,
+.fusion .picker button,
+.fusion .example button {
+  border: 1px solid var(--border);
+}
+.fusion .index button {
+  border-width: 1px 0 0;
+}
+.fusion .index button:is(:hover, [aria-pressed="true"]) {
+  color: white;
+  background: linear-gradient(135deg, #101010, #363636);
+}
+.fusion .picker button:is(:hover, [aria-pressed="true"]),
+.fusion .example button:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.fusion #notes summary {
+  border: none;
+  padding: 0;
+  background: none;
+  display: block;
+}
+.fusion #notes summary:after {
+  content: "+";
+  float: right;
+}
+.fusion #notes details[open] summary:after {
+  content: "−";
+}
+.fusion #notes details[open] p {
+  animation: unfold 0.28s ease-out;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+.fusion .caption code,
+.fusion .grid code {
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.fusion .cta,
+.reading .cta,
+.reading .cta:hover,
+.tags a.selected {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+}
+.fusion .cta {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+}
+.interior .reading {
+  padding: clamp(18px, 4vw, 46px);
+}
+.interior :is(.real, .reading h2, .post, article) {
+  animation: none;
+}
+.interior .reading a:not(.cta) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.interior pre {
+  background: #181818;
+  color: #fafafa;
+}
+.interior article:hover,
+.post:hover {
+  border-color: var(--muted);
+}
+.interior .reading h2,
+.interior .reading h1 {
+  scroll-margin-top: 95px;
+}
+.interior header:after {
+  background: currentColor !important;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+@media (max-width: 980px) {
+  body:is(.fusion, .interior) header {
+    width: 92%;
+    padding: 0 13px;
+  }
+  .fusion .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 790px) {
+  .fusion .hero {
+    text-align: left;
+  }
+  .fusion .hero h1 {
+    font-size: 19px;
+  }
+  .fusion .index button {
+    justify-content: flex-start;
+  }
+  .fusion .index button span {
+    margin-left: auto;
+  }
+  .fusion .index small {
+    display: inline;
+  }
+  .fusion .index strong {
+    font-size: 19px;
+  }
+  .fusion .collection-title a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 750px) {
+  body:is(.fusion, .interior) header {
+    top: 5px;
+    margin-top: 6px;
+    padding: 0 9px;
+  }
+  .bar {
+    padding-top: 6px;
+  }
+  .brand {
+    gap: 4px;
+    font-size: 18px;
+  }
+  .brand i {
+    width: 22px;
+    height: 22px;
+  }
+  .fusion header summary,
+  header summary {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .fusion section,
+  .fusion .spread {
+    scroll-margin-top: 110px;
+  }
+  .fusion .menu,
+  .menu {
+    max-width: 85vw;
+  }
+}
+.fusion .screen .line a:hover {
+  color: white;
+}
+.fusion .map button:hover {
+  color: #fff;
+  background: #333;
+}
+.fusion .grid code,
+.fusion .caption code {
+  border: 0;
+}
+.fusion .index button:focus-visible {
+  outline-offset: -3px;
+}
+.fusion .screen .line a:focus-visible {
+  outline-offset: 3px;
+}
+.fusion #notes details[open] {
+  background-color: var(--panel);
+}
+.fusion .menu {
+  background: var(--bg);
+}
+.fusion .index button[aria-pressed="true"]:focus-visible {
+  outline-color: white;
+}
+.fusion #about a:hover {
+  color: var(--bg);
+}
+.interior .tags a.selected:hover {
+  color: var(--bg);
+}
+.interior .tags a:hover {
+  translate: 0 -2px;
+}
+@media (max-width: 790px) {
+  .fusion .screen {
+    margin-top: 18px;
+  }
+  .fusion .index span {
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header details[open] .menu {
+    animation: unfold 0.22s ease-out;
+  }
+  .reading a:active,
+  .grid a:active {
+    scale: 0.985;
+  }
+}
+
+/* Neutral project surfaces with colour reserved for workflow cues. */
+.interior .cards .demo {
+ background:linear-gradient(145deg,#f8f8f8,#dedede);
+ color:#212121;
+}
+.interior .cards .demo small{color:#444}
+.interior .flow div{background-image:linear-gradient(#c0c9dd,#c0c9dd)}
+.interior .flow span:first-child:before{background:#315fea}
+.interior .flow span:nth-child(2):before{background:#f2aa37;color:#402700}
+.interior .flow span:last-child:before{background:#088568}
+.interior .chat span{background:#252525}
+.interior .chat em{background:#e9e3ff;color:#5234ba}
+.interior .boardroom .demo{background:radial-gradient(#c9c9c9 1px,transparent 1px) 0 0/16px 16px,#f2f2f2}
+.interior .sketch span:first-child{background:#ffe098}
+.interior .sketch span:last-of-type{background:#badfef}
+.interior .sketch i{background:#08795f}
+.interior .sketch i:last-child{background:#6045bd}
+.fusion .screen img,.fusion .grid img{filter:none}
+.fusion .map span{background:#cae7ff;color:#16375a}
+.fusion .map button{background:#ffdc88;color:#392907}
+.fusion .map button:hover{background:#ffcc59;color:#241900}
+@media(prefers-reduced-motion:reduce){.interior .flow span::before{animation:none!important}}
+

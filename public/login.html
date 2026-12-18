@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>登录 · 开放日</title
+  ><link rel="stylesheet" href="/common.css" />
+  <link rel="stylesheet" href="/login.css" />
+  <body>
+    <main>
+      <form>
+        <a href="/">←　返回作品集</a>
+        <div class="wordmark product">
+          <img id="mark" width="40" alt="" /><span></span>
+        </div>
+        <h1>登录工作区</h1>
+        <p id="intro"></p>
+        <label for="account">演示账号</label>
+        <select name="username" id="account">
+          <option value="101">101　林青 · 申请人 / 白板所有者</option>
+          <option value="102">102　许澄 · 审批人 / 白板编辑者</option>
+          <option value="103">103　周言 · 审批人 / 白板查看者</option>
+          <option value="104">104　顾南 · 组织管理员</option>
+          <option value="105">105　唐禾 · 远山协会成员</option>
+        </select>
+        <label for="pwd">密码</label
+        ><input
+          id="pwd"
+          type="password"
+          name="password"
+          required
+          placeholder="输入演示密码"
+          autocomplete="current-password"
+        /><button class="primary">登录并进入　→</button
+        ><small
+          >首次启动的演示密码保存在
+          <code>data/password.txt</code
+          >。如已指定初始密码，请使用该密码登录。</small
+        ><output role="alert"></output>
+      </form>
+    </main>
+    <script type="module">
+      import { api } from "/api.js";
+      const app = location.pathname.split("/")[1];
+      const [name, desc, color] = {
+        teamflow: ["TeamFlow", "管理组织申请，跟进场地审批进度。", "#345af1"],
+        doclens: ["DocLens", "查阅私人资料，追溯每条回答的来源。", "#7446dc"],
+        boardroom: ["Boardroom", "和团队一起规划场地与参观路线。", "#008478"],
+      }[app];
+      document.querySelector("#intro").textContent = desc;
+      document.querySelector(".product span").textContent = name;
+      document.querySelector("#mark").src = "/" + app + "-mark.svg";
+      document.title = name + " · 登录";
+      document.body.style.setProperty("--accent", color);
+      document.querySelector("form").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await api("/auth/login", Object.fromEntries(new FormData(e.target)));
+          location.reload();
+        } catch (err) {
+          document.querySelector("output").textContent = err.message;
+        }
+      };
+    </script>
+  </body>
+</html>
+

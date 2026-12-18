@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+checks/screens/
+*.zip
+.env.*
+!.env.example
+/*.docx
+/*简历*.png
+/public/resume.pdf
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key

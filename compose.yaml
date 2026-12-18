@@ -1,0 +1,18 @@
+services:
+  open-day:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+      SEED_PASSWORD: ${SEED_PASSWORD:?Set SEED_PASSWORD before first launch}
+      PROFILE_NAME: ${PROFILE_NAME:-}
+      PROFILE_EMAIL: ${PROFILE_EMAIL:-}
+      MODEL_URL: ${MODEL_URL:-}
+      MODEL_NAME: ${MODEL_NAME:-}
+      MODEL_KEY: ${MODEL_KEY:-}
+    volumes:
+      - open-day:/data
+volumes:
+  open-day:

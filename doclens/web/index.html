@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>DocLens · 私人知识库</title
+  ><link rel="stylesheet" href="/common.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <header>
+    <strong><img width="34" alt="" src="/doclens-mark.svg" /> DocLens</strong
+    ><a href="/">返回作品集</a><span class="person push" id="user"></span
+    ><button id="exit">退出</button>
+  </header>
+  <main>
+    <aside class="panel">
+      <div class="row">
+        <h3>私人知识库</h3>
+        <button id="manage" aria-expanded="false" aria-controls="documents">
+          管理文档
+        </button>
+        <button class="push" id="create">＋ 新建</button>
+      </div>
+      <select id="lib" aria-label="选择知识库"></select>
+      <div id="documents">
+        <label class="drop"
+          ><svg
+            viewBox="0 0 24 24"
+            width="27"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 16v4h16v-4M12 16V3m-6 6 6-6 6 6" />
+          </svg>
+          <b>点击或拖放文件到这里</b><small>PDF、DOCX、Markdown · ≤ 5 MB</small>
+          <input
+            type="file"
+            aria-label="导入资料"
+            id="upload"
+            multiple
+            accept=".md,.pdf,.docx"
+        /></label>
+        <h4>库内文档 <span id="file-count"></span></h4>
+        <div id="files"></div>
+      </div>
+    </aside>
+    <section class="panel">
+      <div class="row lib-title">
+        <h2 id="title"></h2>
+        <small class="push" id="mode">本地检索</small>
+      </div>
+      <div id="messages"></div>
+      <output></output>
+      <form class="ask">
+        <input
+          required
+          maxlength="500"
+          placeholder="输入问题，查找原文…"
+          aria-label="问题"
+        /><button class="primary">发送 ↑</button
+        ><button type="button" id="stop" hidden>停止</button>
+      </form>
+    </section>
+  </main>
+  <dialog>
+    <button style="float: right" onclick="this.parentNode.close()">关闭</button>
+    <h3></h3>
+    <pre></pre>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</html>

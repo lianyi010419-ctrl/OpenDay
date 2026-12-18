@@ -1,0 +1,22 @@
+body {
+ min-height:100dvh;display:grid;place-items:center;padding:18px;
+}
+main {
+ width:min(100%,484px);min-width:0;
+ background:var(--surface);backdrop-filter:blur(24px);
+ border:1px solid #fff;border-radius:26px;
+ box-shadow:0 24px 64px #0001,0 4px 12px #00000008;
+}
+form {display:flex;flex-direction:column;padding:clamp(22px,5vw,44px)}
+form a{align-self:flex-start;color:#444}
+form a:hover{text-decoration:underline}
+.product{display:flex;align-items:center;gap:12px;margin:32px 0 18px;font-size:23px;font-weight:700}
+h1{font-size:28px;margin:0}
+p{color:#505050;margin:6px 0 12px}
+label{font-weight:600;margin:16px 0 7px}
+input,select,button{min-height:48px;min-width:0}
+.primary{margin:24px 0 15px}
+small{line-height:1.8}
+code{font-size:12px}
+output:not(:empty){margin-top:10px}
+@media(prefers-reduced-motion:no-preference){form{animation:glassIn .32s ease-out}}

@@ -1,0 +1,507 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #172641;
+  font:
+    15px/1.6 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+a {
+  color: #3058d8;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #dce2ec;
+  border-radius: 9px;
+  background: white;
+  padding: 9px 14px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover {
+  border-color: #7894ff;
+  color: #234fd0;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.primary {
+  background: #315bea;
+  color: white;
+  border-color: transparent;
+}
+.primary:hover {
+  background: #2348ca;
+  color: white;
+}
+.panel,
+dialog {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #e1e6ee;
+  padding: 22px;
+  box-shadow: 0 4px 16px #1d385507;
+}
+dialog {
+  width: min(520px, 95vw);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #17264155;
+}
+.row,
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 15px 4%;
+  background: white;
+  border-bottom: 1px solid #e3e7ef;
+}
+header strong {
+  font-size: 20px;
+}
+small,
+.muted {
+  color: #68778d;
+}
+.push {
+  margin-left: auto;
+}
+output,
+.danger {
+  color: #bf3544;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 14px;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+button svg {
+  vertical-align: middle;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+button {
+  overflow-wrap: anywhere;
+}
+*:focus-visible {
+  outline: 3px solid #83a7ff;
+}
+:root {
+  --accent: #345deb;
+  --soft: color-mix(in srgb, var(--accent) 9%, white);
+  --ink: #121c33;
+  --line: #e3e8f0;
+}
+body {
+  color: var(--ink);
+  background: #f5f7fb;
+  font-size: 14px;
+}
+h1 {
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 17px;
+}
+small {
+  font-size: 13px;
+}
+a {
+  color: var(--accent);
+}
+a:hover {
+  opacity: 0.78;
+}
+button,
+input,
+textarea,
+select {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
+}
+button {
+  font-weight: 500;
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.primary,
+.primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  border-color: transparent;
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--accent) 19%, transparent);
+}
+.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+:is(input, select, textarea):focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--soft);
+}
+.panel,
+dialog {
+  border-color: var(--line);
+  box-shadow:
+    0 2px 3px #23385804,
+    0 5px 20px #1e315004;
+}
+dialog {
+  padding: 30px;
+  max-height: 92dvh;
+  box-shadow: 0 22px 70px #0e1e4526;
+}
+dialog::backdrop {
+  background: #0a142c66;
+  backdrop-filter: blur(5px);
+}
+header {
+  background: #0d172b;
+  min-height: 68px;
+  padding: 12px 3%;
+  color: #f5f8ff;
+  gap: 18px;
+  border: 0;
+  font-size: 14px;
+}
+header strong {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+header a {
+  color: #c2cfe5;
+  font-size: 14px;
+}
+header a:first-of-type {
+  border-left: 1px solid #ffffff33;
+  padding-left: 18px;
+}
+header button,
+header select {
+  background: #ffffff0c;
+  color: #eff4ff;
+  border-color: #ffffff22;
+  font-size: 13px;
+  padding: 7px 11px;
+}
+header select option {
+  color: #152036;
+}
+header .person {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.person:before {
+  content: attr(data-initial);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: bold;
+}
+output:not(:empty) {
+  display: block;
+  padding: 10px 0;
+}
+@media (max-width: 710px) {
+  header {
+    gap: 10px;
+    padding: 12px 4%;
+  }
+  header strong {
+    font-size: 18px;
+    gap: 7px;
+  }
+  header strong img {
+    width: 28px;
+  }
+  header a:first-of-type {
+    padding-left: 10px;
+  }
+  header a,
+  header button {
+    font-size: 13px;
+  }
+  header .person:before {
+    display: none;
+  }
+  header button {
+    padding: 6px 9px;
+  }
+  dialog {
+    padding: 20px;
+  }
+}
+body {
+  --action: #315bea;
+  background:
+    radial-gradient(ellipse at 85% 0%, #e6edff, transparent 55%), #f5f7fc;
+}
+body header {
+  background: linear-gradient(105deg, #10172f, #222b50);
+  box-shadow: 0 4px 25px #14367415;
+}
+header a:hover,
+header button:hover,
+header select:hover {
+  color: white;
+  opacity: 1;
+  background: #ffffff19;
+}
+header button,
+header select {
+  border-color: #8995b1;
+}
+.panel,
+dialog {
+  border-radius: 20px;
+  box-shadow: 0 8px 32px #19295508;
+}
+button,
+input,
+textarea,
+select {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s,
+    scale 0.2s;
+}
+button.primary {
+  background: var(--action);
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--action) 20%, transparent);
+}
+button.primary:hover {
+  background: color-mix(in srgb, var(--action) 86%, black);
+}
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--action) 42%, transparent);
+  outline-offset: 2px;
+}
+dialog::backdrop {
+  backdrop-filter: blur(5px);
+}
+@keyframes enterPanel {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes popIn {
+  from {
+    scale: 0.94;
+    opacity: 0.25;
+  }
+  70% {
+    scale: 1.015;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: popIn 0.26s ease-out;
+  }
+  button:active:not(:disabled) {
+    scale: 0.96;
+  }
+  main {
+    animation: enterPanel 0.34s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Shared monochrome workspace. Keep content colours on the drawing surface. */
+html body {
+  --ink: #171717;
+  --action: #151515;
+  --soft: #ededed;
+  --accent: #1b1b1b !important;
+  --line: #dedede;
+  --surface: linear-gradient(125deg, #ffffffdb, #ffffff87 58%, #ffffffc9);
+  --elevation: 0 14px 38px -16px #0002, 0 3px 9px #00000008, inset 0 1px 0 #fff;
+  color: var(--ink);
+  background:
+    linear-gradient(125deg, #fff9, transparent 45%, #fff7 80%),
+    repeating-linear-gradient(115deg, #fff4 0 1px, transparent 1px 42px),
+    #ececec;
+  background-attachment: fixed;
+}
+html body header {
+  background: linear-gradient(115deg, #111f, #262626ee);
+  color: #fff;
+  box-shadow: 0 6px 24px #0002;
+  backdrop-filter: blur(22px);
+}
+body header a,
+body header button,
+body header select {
+  color: #fafafa;
+  border-color: #ffffff66;
+}
+body header a:hover,
+body header button:hover {
+  background: #ffffff24;
+  color: white;
+}
+body header select option {
+  color: #111;
+  background: white;
+}
+body header .person:before {
+  background: #fff;
+  color: #171717;
+}
+body :is(.muted, small) {
+  color: #555;
+}
+html body :is(.panel, dialog) {
+  background: var(--surface);
+  backdrop-filter: blur(22px);
+  border: 1px solid #fffe;
+  border-radius: 21px;
+  box-shadow: var(--elevation);
+}
+html body dialog {
+  background: #fffffff5;
+  box-shadow: 0 24px 80px #0003;
+}
+body dialog::backdrop {
+  background: #1114;
+  backdrop-filter: blur(7px);
+}
+body :is(input, select, textarea, button) {
+  border-color: #d7d7d7;
+}
+body :is(input, textarea, select):focus {
+  border-color: #171717;
+  box-shadow: 0 0 0 3px #8883;
+}
+body button:hover:not(:disabled) {
+  color: #111;
+  border-color: #555;
+}
+body button.primary,
+body button.primary:hover:not(:disabled) {
+  color: white;
+  background: #171717;
+  border-color: #171717;
+  box-shadow: 0 5px 12px #0002;
+}
+body header button:hover:not(:disabled) {
+  color: #fff;
+}
+body .danger,
+body output {
+  font-weight: 650;
+  color: #262626;
+}
+body .danger {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body :focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 3px;
+}
+@keyframes glassIn {
+  from {
+    opacity: 0.2;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes revealText {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body button.primary,
+  body header button,
+  body header a {
+    transition:
+      translate 0.2s,
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  body button.primary:hover:not(:disabled) {
+    translate: 0 -2px;
+    box-shadow: 0 9px 18px #0003;
+  }
+  body header a:hover {
+    translate: 0 -1px;
+  }
+  dialog[open]::backdrop {
+    animation: glassIn 0.22s;
+  }
+  output:not(:empty) {
+    animation: glassIn 0.28s;
+  }
+  body .panel:focus-within {
+    border-color: #aaa;
+  }
+}
+
+
